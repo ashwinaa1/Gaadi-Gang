@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">GaadiGang</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="send_otp">Send OTP</string>
+    <string name="verify_otp">Verify &amp; Sign In</string>
+    <string name="offline_banner_offline">Offline Mode • Changes queued locally</string>
+    <string name="offline_banner_syncing">Syncing queued trip updates…</string>
+    <string name="notification_channel_name">Ride &amp; Safety Updates</string>
+    <string name="notification_channel_desc">Live ride arrival, seat bookings, payment receipts, and safety alerts</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+</resources>

@@ -1,0 +1,211 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated corporate commuter profile, vehicle details, and wallet balance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "Full name shown on corporate rides." },
+        "email": { "type": "string", "description": "Corporate or Google email address." },
+        "phone": { "type": "string", "description": "Optional emergency contact phone." },
+        "companyName": { "type": "string", "description": "Company or business name." },
+        "roleType": { "type": "string", "enum": ["EMPLOYEE", "BUSINESS_OWNER", "COMMUTER"] },
+        "homeHub": { "type": "string", "description": "Home locality or residential hub." },
+        "workHub": { "type": "string", "description": "Office park or business hub." },
+        "city": { "type": "string", "description": "Primary Indian city." },
+        "upiId": { "type": "string", "description": "Optional UPI VPA for instant settlement." },
+        "walletBalanceInr": { "type": "integer", "description": "Corporate wallet balance in INR." },
+        "vehicleModel": { "type": "string", "description": "Optional vehicle model for ride hosts." },
+        "vehiclePlate": { "type": "string", "description": "Optional Indian vehicle registration plate." },
+        "ratingAvg": { "type": "number", "description": "Average safety rating from 0 to 5." },
+        "ratingCount": { "type": "integer", "description": "Total safety ratings received." },
+        "tripsCompleted": { "type": "integer", "description": "Completed carpool trips count." },
+        "co2SavedKg": { "type": "number", "description": "Estimated CO2 emissions saved in kg." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId", "displayName", "companyName", "roleType", "homeHub", "workHub",
+        "city", "walletBalanceInr", "ratingAvg", "ratingCount", "tripsCompleted",
+        "co2SavedKg", "createdAt", "updatedAt"
+      ]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Payment settlement or wallet top-up ledger item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "title": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "txType": { "type": "string", "enum": ["DEBIT", "CREDIT", "TOPUP"] },
+        "method": { "type": "string", "enum": ["UPI", "CORPORATE_WALLET", "CARD"] },
+        "status": { "type": "string", "enum": ["SETTLED", "PENDING"] },
+        "referenceCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "amountInr", "txType", "method", "status", "referenceCode", "createdAt"]
+    },
+    "RideNotification": {
+      "title": "RideNotification",
+      "description": "User ride update, safety, and payment alert.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "rideId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["RIDE_UPDATE", "BOOKING", "PAYMENT", "SAFETY"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "category", "read", "createdAt"]
+    },
+    "CarpoolRide": {
+      "title": "CarpoolRide",
+      "description": "Local city or pan-India intercity corporate carpool ride.",
+      "type": "object",
+      "properties": {
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverCompany": { "type": "string" },
+        "driverRole": { "type": "string", "enum": ["EMPLOYEE", "BUSINESS_OWNER", "COMMUTER"] },
+        "driverRating": { "type": "number" },
+        "rideScope": { "type": "string", "enum": ["LOCAL", "INTERCITY"] },
+        "originCity": { "type": "string" },
+        "originHub": { "type": "string" },
+        "destinationCity": { "type": "string" },
+        "destinationHub": { "type": "string" },
+        "corridorLabel": { "type": "string" },
+        "departureLabel": { "type": "string" },
+        "departureEpochMs": { "type": "integer" },
+        "distanceKm": { "type": "integer" },
+        "fareInr": { "type": "integer" },
+        "totalSeats": { "type": "integer" },
+        "availableSeats": { "type": "integer" },
+        "vehicleModel": { "type": "string" },
+        "vehiclePlate": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "COMPLETED", "CANCELLED"] },
+        "passengerIds": { "type": "string", "description": "Bounded list of passenger UIDs." },
+        "liveProgress": { "type": "number" },
+        "liveLat": { "type": "number" },
+        "liveLng": { "type": "number" },
+        "currentWaypoint": { "type": "string" },
+        "etaMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "driverId", "driverName", "driverCompany", "driverRole", "driverRating",
+        "rideScope", "originCity", "originHub", "destinationCity", "destinationHub",
+        "corridorLabel", "departureLabel", "departureEpochMs", "distanceKm", "fareInr",
+        "totalSeats", "availableSeats", "vehicleModel", "vehiclePlate", "status",
+        "passengerIds", "liveProgress", "liveLat", "liveLng", "currentWaypoint",
+        "etaMinutes", "createdAt", "updatedAt"
+      ]
+    },
+    "RideCheckpoint": {
+      "title": "RideCheckpoint",
+      "description": "Real-time route tracking checkpoint for an active ride.",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "passengerIds": { "type": "string" },
+        "label": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "progress": { "type": "number" },
+        "etaMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rideId", "driverId", "passengerIds", "label", "lat", "lng", "progress", "etaMinutes", "createdAt"]
+    },
+    "RideBooking": {
+      "title": "RideBooking",
+      "description": "Seat booking, boarding OTP, and payment settlement status.",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "passengerId": { "type": "string" },
+        "passengerName": { "type": "string" },
+        "passengerCompany": { "type": "string" },
+        "corridorLabel": { "type": "string" },
+        "rideScope": { "type": "string", "enum": ["LOCAL", "INTERCITY"] },
+        "departureLabel": { "type": "string" },
+        "seatsBooked": { "type": "integer" },
+        "totalFareInr": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "CORPORATE_WALLET", "CARD"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PAID", "SETTLED"] },
+        "transactionRef": { "type": "string" },
+        "boardingOtp": { "type": "string" },
+        "status": { "type": "string", "enum": ["CONFIRMED", "BOARDED", "COMPLETED", "CANCELLED"] },
+        "driverRated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "rideId", "driverId", "driverName", "passengerId", "passengerName",
+        "passengerCompany", "corridorLabel", "rideScope", "departureLabel",
+        "seatsBooked", "totalFareInr", "paymentMethod", "paymentStatus",
+        "transactionRef", "boardingOtp", "status", "driverRated", "createdAt", "updatedAt"
+      ]
+    },
+    "SafetyRating": {
+      "title": "SafetyRating",
+      "description": "Post-trip safety and punctuality rating.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "rideId": { "type": "string" },
+        "raterId": { "type": "string" },
+        "rateeId": { "type": "string" },
+        "raterName": { "type": "string" },
+        "score": { "type": "integer" },
+        "safetyScore": { "type": "integer" },
+        "punctualityScore": { "type": "integer" },
+        "tags": { "type": "string", "description": "Bounded list of safety badge tags." },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bookingId", "rideId", "raterId", "rateeId", "raterName",
+        "score", "safetyScore", "punctualityScore", "tags", "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated corporate user profile and wallet state."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "User payment and wallet settlement ledger."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/RideNotification" },
+      "description": "User ride updates and safety notifications."
+    },
+    "/rides/{rideId}": {
+      "schema": { "$ref": "#/entities/CarpoolRide" },
+      "description": "Active and scheduled local and pan-India intercity corporate rides."
+    },
+    "/rides/{rideId}/checkpoints/{checkpointId}": {
+      "schema": { "$ref": "#/entities/RideCheckpoint" },
+      "description": "Live tracking route checkpoints for drivers and passengers."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/RideBooking" },
+      "description": "Confirmed seat bookings shared between driver and passenger."
+    },
+    "/ratings/{ratingId}": {
+      "schema": { "$ref": "#/entities/SafetyRating" },
+      "description": "Verified commuter safety and punctuality ratings."
+    }
+  }
+}

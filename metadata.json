@@ -1,0 +1,6 @@
+{
+  "name": "GaadiGang",
+  "description": "GaadiGang corporate and pan-India intercity carpooling app with Google Sign-In, real-time tracking, secure payment settlement, safety ratings, ride alerts, and offline sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
